@@ -11,7 +11,7 @@ public class EventBuffer {
     }
 
     public synchronized void put(BuildingEvent event) {
-        while (queue.size() == capacity) {
+        while (queue.size() >= capacity) {
             try {
                 System.out.println(Thread.currentThread().getName() + " waits, because buffer is full");
                 wait();
@@ -20,7 +20,7 @@ public class EventBuffer {
             }
         }
 
-        System.out.println(Thread.currentThread().getName() + " creates " + event.toString());
+        System.out.println(Thread.currentThread().getName() + " creates " + event);
         queue.add(event);
         notifyAll();
     }

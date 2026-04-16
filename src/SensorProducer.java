@@ -4,10 +4,10 @@ import java.util.Random;
 public class SensorProducer implements Runnable{
 
     private static int nextId = 1;
-    private String source;
-    private int numberOfEvents;
-    private Random random = new Random();
-    private EventType[] possibleTypes;
+    private final String source;
+    private final int numberOfEvents;
+    private final Random random = new Random();
+    private final EventType[] possibleTypes;
     private final EventBuffer buffer;
 
     public SensorProducer(int numberOfEvents, EventBuffer buffer, String source) {
@@ -28,7 +28,7 @@ public class SensorProducer implements Runnable{
         }
     }
 
-    private int getNextId() {
+    private synchronized int getNextId() {
         return nextId++;
     }
 
@@ -59,11 +59,8 @@ public class SensorProducer implements Runnable{
             Thread.currentThread().sleep(random.nextInt(400, 1001));
             EventType type = possibleTypes[random.nextInt(possibleTypes.length)];
 
-            BuildingEvent event = new BuildingEvent(getNextId(), source, determinePriority(type), LocalDateTime.now(), type, createMessage(type));
+            BuildingEvent event = new BuildingEvent(getNextId(), source, determinePriority(type), type, createMessage(type));
             buffer.put(event);
-
-            System.out.println();
-
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

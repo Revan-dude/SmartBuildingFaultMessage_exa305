@@ -15,6 +15,8 @@ public class ControlCenterConsumer implements Runnable{
             BuildingEvent event = buffer.take();
             statistics.record(event);
 
+            System.out.println(Thread.currentThread().getName() + " processed " + event);
+
             if(event.isCritical()) {
                 System.out.println("ALARM! Critical event found: " + event.getType() + " at " + event.getSource());
             }

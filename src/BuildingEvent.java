@@ -9,11 +9,11 @@ public class BuildingEvent {
     private String message;
     private EventType type;
 
-    public BuildingEvent(int id, String source, int priority, LocalDateTime timestamp, EventType type, String message) {
+    public BuildingEvent(int id, String source, int priority, EventType type, String message) {
         this.id = id;
         this.source = source;
         this.priority = priority;
-        this.timestamp = timestamp;
+        this.timestamp = LocalDateTime.now();
         this.type = type;
         this.message = message;
     }

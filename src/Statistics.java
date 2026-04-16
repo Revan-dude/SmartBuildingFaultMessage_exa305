@@ -36,6 +36,7 @@ public class Statistics {
         for (Map.Entry<EventType, Integer> entry : eventsByType.entrySet()) {
             printTypes += String.format("%s: %d\n", entry.getKey(), entry.getValue());
         }
+
         System.out.printf("""
                 ==================== STATISTIC ====================
                 Amount of all events: %d
