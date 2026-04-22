@@ -13,16 +13,20 @@ public class ControlCenterConsumer implements Runnable{
     public void run() {
         for(int i = 0; i < numberOfEventsToProcess; i++) {
             BuildingEvent event = buffer.take();
-            statistics.record(event);
-
-            System.out.println(Thread.currentThread().getName() + " processed " + event);
-
-            if(event.isCritical()) {
-                System.out.println("ALARM! Critical event found: " + event.getType() + " at " + event.getSource());
-            }
+            processEvent(event);
         }
 
         System.out.println("Control Center processed all events!");
         statistics.printReport();
+    }
+
+    private void processEvent(BuildingEvent event) {
+        statistics.record(event);
+
+        System.out.println(Thread.currentThread().getName() + " processed " + event);
+
+        if(event.isCritical()) {
+            System.out.println("ALARM! Critical event found: " + event.getType() + " at " + event.getSource());
+        }
     }
 }
